@@ -1,7 +1,7 @@
 import ee
 
 DATASET = "ECMWF/ERA5_LAND/DAILY_AGGR"
-START, END = "2021-01-01", "2026-01-01"  # end date is excluded
+START, END = "2021-01-01", "2026-01-01"  
 
 
 def _saturation(temp_c):
@@ -14,7 +14,7 @@ def _daily_values(image):
     humidity = _saturation(dew).divide(_saturation(temp)).multiply(100)
     wind = image.select("u_component_of_wind_10m").hypot(
         image.select("v_component_of_wind_10m"))
-    # metres per day -> mm per year once averaged
+    
     rain = image.select("total_precipitation_sum").multiply(1000 * 365.25)
     return ee.Image.cat(
         temp.rename("temperature_c"),
