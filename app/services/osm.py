@@ -60,9 +60,16 @@ def _summarise(elements, latitude, longitude):
             entry["count"] += 1
             point = element.get("center", element)
             distance = _distance_m(latitude, longitude, point["lat"], point["lon"])
+
             if "nearest_m" not in entry or distance < entry["nearest_m"]:
                 entry["nearest_m"] = distance
                 entry["nearest_name"] = tags.get("name", "unnamed")
+                entry["nearest_lat"] = point["lat"]
+                entry["nearest_lon"] = point["lon"]
+
+            # if "nearest_m" not in entry or distance < entry["nearest_m"]:
+            #     entry["nearest_m"] = distance
+            #     entry["nearest_name"] = tags.get("name", "unnamed")
 
         if not matched and element["type"] == "way" and "highway" in tags:
             roads[tags["highway"]] += 1
