@@ -10,6 +10,8 @@ from app.services.landcover import get_landcover
 from app.services.ndvi import get_ndvi
 from app.services.osm import get_osm_data
 from app.services.terrain import get_terrain
+from app.services.air_quality import get_air_quality
+from app.services.water import get_water_history
 
 
 def _earth_engine(service, loc: Location, *args) -> dict:
@@ -71,6 +73,19 @@ def check_travel_times(
     }
     return get_travel_times(loc.latitude, loc.longitude, destinations, mode)
 
+@tool
+def check_air_quality(runtime: ToolRuntime[Location]) -> dict:
+    """Average PM2.5 and PM10 over the last 30 days, at city-area detail."""
+    loc = runtime.context
+    return get_air_quality(loc.latitude, loc.longitude)
+
+
+@tool
+def check_water_history(runtime: ToolRuntime[Location]) -> dict:
+    """Where satellites have seen surface water. It misses much street and
+    short-lived flooding, so zero does not mean no flood risk."""
+    return _earth_engine(get_water_history, runtime.context)
+
 
 @tool
 def check_address(runtime: ToolRuntime[Location]) -> dict:
@@ -81,7 +96,9 @@ def check_address(runtime: ToolRuntime[Location]) -> dict:
 
 TOOLS = [
     check_climate, check_terrain, check_land_cover, check_vegetation,
-    check_nearby_places, check_travel_times, check_address,
+    check_nearby_places, check_travel_times, check_address,check_air_quality,check_water_history
 ]
+
+
 
 

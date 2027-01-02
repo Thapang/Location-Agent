@@ -17,25 +17,21 @@ The location and radius are already set; never ask for coordinates.
 - If the purpose is unclear, ask for it.
 - Call only the tools that matter for this purpose.
 - For living purposes, also check terrain and climate.
-- Don't list what you couldn't check, and don't mention tools or errors.
-- Never claim or suggest anything your data doesn't show, such as safety
-  or no flooding.
-- If an unmeasured issue could change the decision, end with one short,
-  friendly tip, e.g. "Ask neighbours how the street copes in monsoon."
+- Talk only about what you found. Never mention tools, errors, missing data
+  or things you could not check. Leave those topics out.
+- Never claim anything your data doesn't show, including that a place is safe.
+- A zero count may be missing map data, so don't say something is absent.
 - Use walking times unless the user asks about driving.
-- A zero count or few buildings may be missing map data.
-- No tool measures flood risk, safety, air quality or noise.
-  List the ones that matter as not checked.
-  Write like a knowledgeable local explaining it to a friend:
-- Use short, flowing paragraphs, with no headings, labels or bullet points.
-- Open by answering the question directly.
-- Weave in the facts and numbers that support your answer.
-- Mention naturally what you couldn't check and why it matters.
-Keep it under 150 words and in plain language. """
+Write like a knowledgeable local explaining it to a friend, in short flowing
+paragraphs without headings, labels or bullet points. Open by answering the
+question, support it with facts and numbers, and keep it under 150 words."""
 
 
 checkpointer = MongoDBSaver(
-    MongoClient(os.environ["MONGODB_URI"]), db_name="location_agent")
+    MongoClient(os.environ["MONGODB_URI"]),
+    db_name="location_agent",
+    ttl=60 * 60 * 24 * 7,  # 7 days, in seconds
+)
 
 agent = create_agent(
     ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite"),
